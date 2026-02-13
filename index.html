@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Nayem Hossain | Backend Engineer</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Animation JavaScript -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tomato: {
+                            DEFAULT: '#FF6347',
+                            light: '#FF8C69',
+                            dark: '#CD5C5C',
+                            pale: '#FFA07A',
+                        },
+                        mint: {
+                            DEFAULT: '#00FF7F',
+                            dark: '#00CC66',
+                            light: '#7FFFD4',
+                            pale: '#98FB98',
+                        },
+                        gray: {
+                            50: '#F9FAFB',
+                            100: '#F3F4F6',
+                            200: '#E5E7EB',
+                            300: '#D1D5DB',
+                            400: '#9CA3AF',
+                            500: '#6B7280',
+                            600: '#4B5563',
+                            700: '#374151',
+                            800: '#1F2937',
+                            900: '#111827',
+                            950: '#030712',
+                        }
+                    },
+                    animation: {
+                        'glitch': 'glitch 1s linear infinite',
+                        'scan': 'scan 4s linear infinite',
+                        'blink': 'blink 1s step-end infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'marquee': 'marquee 20s linear infinite',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        glitch: {
+                            '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
+                            '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
+                            '62%': { transform: 'translate(0,0) skew(5deg)' },
+                        },
+                        scan: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Style CSS -->
+    <style>
+        /* Custom Retro Effects */
+        .glitch-text {
+            position: relative;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #00FF7F;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #FF6347;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(78px, 9999px, 23px, 0); }
+            40% { clip: rect(12px, 9999px, 76px, 0); }
+            60% { clip: rect(85px, 9999px, 43px, 0); }
+            80% { clip: rect(56px, 9999px, 18px, 0); }
+            100% { clip: rect(34px, 9999px, 67px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(12px, 9999px, 45px, 0); }
+            40% { clip: rect(78px, 9999px, 12px, 0); }
+            60% { clip: rect(34px, 9999px, 78px, 0); }
+            80% { clip: rect(89px, 9999px, 34px, 0); }
+            100% { clip: rect(23px, 9999px, 89px, 0); }
+        }
+
+        .retro-card {
+            box-shadow: 8px 8px 0px 0px #111827;
+            transition: all 0.2s ease;
+        }
+        
+        .retro-card:hover {
+            box-shadow: 12px 12px 0px 0px #FF6347;
+            transform: translate(-4px, -4px);
+        }
+
+        .retro-btn {
+            box-shadow: 4px 4px 0px 0px #111827;
+            transition: all 0.1s ease;
+            border: 3px solid #111827;
+        }
+        
+        .retro-btn:hover {
+            box-shadow: 6px 6px 0px 0px #00FF7F;
+            transform: translate(-2px, -2px);
+        }
+        
+        .retro-btn:active {
+            box-shadow: 0px 0px 0px 0px #111827;
+            transform: translate(4px, 4px);
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+
+        .skill-bar-fill {
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .typewriter::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3F4F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111827;
+            border: 3px solid #F3F4F6;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6347;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden" x-data="{ 
+    scrollY: 0, 
+    cursorX: 0, 
+    cursorY: 0,
+    showCursor: false,
+    activeSection: 'hero',
+    mobileMenu: false,
+    skills: [
+        { name: 'Python / Django', level: 95, color: 'bg-tomato' },
+        { name: 'Django REST Framework', level: 90, color: 'bg-tomato' },
+        { name: 'PostgreSQL', level: 85, color: 'bg-mint-dark' },
+        { name: 'Docker / Containerization', level: 80, color: 'bg-mint-dark' },
+        { name: 'RAG / LangChain', level: 75, color: 'bg-gray-800' },
+        { name: 'Redis / Caching', level: 80, color: 'bg-gray-800' },
+        { name: 'CI/CD Pipelines', level: 70, color: 'bg-tomato' },
+        { name: 'Linux Admin', level: 85, color: 'bg-mint-dark' }
+    ],
+    certifications: [
+        { name: 'AWS Cloud Practitioner', issuer: 'Amazon Web Services', date: 'In Progress', status: 'progress', icon: 'cloud' },
+        { name: 'Python for Data Science', issuer: 'DataCamp', date: '2023', status: 'completed', icon: 'bar-chart' },
+        { name: 'Docker Foundations', issuer: 'Docker Inc.', date: '2023', status: 'completed', icon: 'container' },
+        { name: 'LangChain & Vector DBs', issuer: 'DeepLearning.AI', date: '2024', status: 'completed', icon: 'brain' }
+    ]
+}" 
+@scroll.window="scrollY = window.pageYOffset">
+
+    <!-- Custom Cursor -->
+    <div x-show="showCursor" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-0"
+         x-transition:enter-end="opacity-100 scale-100"
+         class="fixed w-8 h-8 pointer-events-none z-[10000] mix-blend-difference hidden md:block"
+         :style="`transform: translate(${cursorX - 16}px, ${cursorY - 16}px)`">
+        <div class="w-full h-full border-2 border-white rounded-full animate-pulse"></div>
+    </div>
+
+    <!-- Scanline & Noise Effects -->
+    <div class="scanline"></div>
+    <div class="noise"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b-4 border-gray-900" 
+         :class="{ 'border-tomato': scrollY > 100 }"
+         x-data="{ atTop: true }"
+         @scroll.window="atTop = (window.pageYOffset > 50) ? false : true">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-mono font-bold text-2xl tracking-tighter hover:text-tomato transition-colors relative group">
+                <span class="glitch-text" data-text="nayem.dev">nayem.dev</span>
+                <span class="absolute -bottom-1 left-0 w-0 h-1 bg-tomato transition-all group-hover:w-full"></span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-1">
+                <template x-for="(item, index) in ['About', 'Arsenal', 'Experience', 'Projects', 'Contact']">
+                    <a :href="'#' + item.toLowerCase()" 
+                       class="px-4 py-2 font-mono text-sm font-bold hover:bg-gray-900 hover:text-white transition-all border-2 border-transparent hover:border-gray-900 relative overflow-hidden group">
+                        <span class="relative z-10" x-text="'0' + (index + 1) + '. ' + item"></span>
+                        <div class="absolute inset-0 bg-mint transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 -z-0"></div>
+                    </a>
+                </template>
+            </div>
+
+            <button @click="mobileMenu = !mobileMenu" class="md:hidden p-2 border-3 border-gray-900 retro-btn bg-white">
+                <i data-lucide="menu" x-show="!mobileMenu" class="w-6 h-6"></i>
+                <i data-lucide="x" x-show="mobileMenu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenu" 
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="md:hidden bg-white border-b-4 border-gray-900">
+            <div class="px-6 py-4 space-y-2">
+                <template x-for="(item, index) in ['About', 'Arsenal', 'Experience', 'Projects', 'Contact']">
+                    <a :href="'#' + item.toLowerCase()" 
+                       @click="mobileMenu = false"
+                       class="block py-3 font-mono font-bold border-b-2 border-gray-200 hover:text-tomato hover:pl-4 transition-all"
+                       x-text="'0' + (index + 1) + '. ' + item">
+                    </a>
+                </template>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-20 px-6 min-h-screen flex items-center relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 right-10 w-64 h-64 bg-tomato/20 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-20 left-10 w-96 h-96 bg-mint/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-32 h-32 bg-gray-900/10 rounded-full blur-2xl animate-float" style="animation-delay: 4s;"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-block px-4 py-2 bg-mint border-3 border-gray-900 retro-btn font-mono text-sm font-bold transform -rotate-2 hover:rotate-0 transition-transform cursor-default">
+                    <span class="animate-pulse">●</span> Available for Work
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-none tracking-tight">
+                    <span class="block text-gray-400 font-mono text-lg mb-2 typewriter">Hi, my name is</span>
+                    <span class="block glitch-text mb-2" data-text="Md Nayem">Md Nayem</span>
+                    <span class="block text-tomato glitch-text" data-text="Hossain.">Hossain.</span>
+                </h1>
+                
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-600 flex flex-wrap items-center gap-3">
+                    I build 
+                    <span class="relative inline-block">
+                        <span class="relative z-10 bg-gray-900 text-white px-2 py-1 transform rotate-1 inline-block">backend</span>
+                        <div class="absolute inset-0 bg-tomato transform translate-x-1 translate-y-1 -z-10"></div>
+                    </span>
+                    systems & 
+                    <span class="relative inline-block">
+                        <span class="relative z-10 bg-mint text-gray-900 px-2 py-1 transform -rotate-1 inline-block">AI tools</span>
+                        <div class="absolute inset-0 bg-gray-900 transform translate-x-1 translate-y-1 -z-10"></div>
+                    </span>
+                </h2>
+                
+                <p class="max-w-lg text-lg text-gray-600 leading-relaxed border-l-4 border-tomato pl-6">
+                    Backend engineer specializing in <span class="font-bold text-gray-900 bg-mint/30 px-1">Django</span> and 
+                    <span class="font-bold text-gray-900 bg-tomato/30 px-1">Python</span>, with hands-on experience in 
+                    <span class="font-bold text-gray-900 border-b-2 border-gray-900">RAG-based AI systems</span> and production IT infrastructure.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#projects" class="px-8 py-4 bg-gray-900 text-white font-mono font-bold retro-btn inline-flex items-center gap-2 hover:bg-tomato">
+                        Check out my work
+                        <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+                    </a>
+                    <a href="/resume.pdf" class="px-8 py-4 bg-white text-gray-900 font-mono font-bold retro-btn inline-flex items-center gap-2 border-3 border-gray-900 hover:bg-mint">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        Resume
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <div class="relative bg-white border-4 border-gray-900 p-4 retro-card transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    <div class="aspect-square bg-gray-100 border-2 border-gray-900 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" 
+                             alt="Md Nayem Hossain" 
+                             class="object-cover w-full h-full grayscale contrast-125 hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-tomato/20 to-transparent mix-blend-multiply"></div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center font-mono text-xs">
+                        <span class="bg-gray-900 text-white px-2 py-1">IMG_001.JPG</span>
+                        <span class="text-gray-500">1024×1024</span>
+                    </div>
+                </div>
+                
+                <!-- Floating Badges -->
+                <div class="absolute -top-6 -right-6 bg-tomato text-white px-4 py-2 font-mono font-bold border-3 border-gray-900 transform rotate-12 animate-float shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    Python
+                </div>
+                <div class="absolute -bottom-4 -left-6 bg-mint text-gray-900 px-4 py-2 font-mono font-bold border-3 border-gray-900 transform -rotate-6 animate-float shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" style="animation-delay: 1s;">
+                    Django
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="font-mono text-xs text-gray-500">SCROLL</span>
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-900"></i>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <div class="bg-gray-900 text-white py-4 border-y-4 border-tomato overflow-hidden">
+        <div class="marquee-container">
+            <div class="marquee-content font-mono text-2xl font-bold flex items-center gap-8">
+                <span>BACKEND ENGINEER</span>
+                <span class="text-tomato">●</span>
+                <span>PYTHON SPECIALIST</span>
+                <span class="text-mint">●</span>
+                <span>AI IMPLEMENTATION</span>
+                <span class="text-tomato">●</span>
+                <span>SYSTEMS ARCHITECT</span>
+                <span class="text-mint">●</span>
+                <span>BACKEND ENGINEER</span>
+                <span class="text-tomato">●</span>
+                <span>PYTHON SPECIALIST</span>
+                <span class="text-mint">●</span>
+                <span>AI IMPLEMENTATION</span>
+                <span class="text-tomato">●</span>
+                <span>SYSTEMS ARCHITECT</span>
+                <span class="text-mint">●</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900">
+                    <span class="text-tomato font-mono">01.</span> About Me
+                </h2>
+                <div class="h-1 flex-grow bg-gray-900 max-w-xs"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+                    <p class="border-l-4 border-mint pl-6 py-2 bg-white retro-card p-6">
+                        I graduated from <span class="font-bold text-gray-900 bg-tomato/20 px-1">Asian University of Bangladesh</span> and spent the past year as an 
+                        <span class="font-bold text-gray-900">IT Systems Specialist</span> at Ispahani Islamia Eye Institute and Hospital.
+                    </p>
+                    
+                    <p class="border-l-4 border-tomato pl-6">
+                        There, I maintained infrastructure for <span class="font-bold">200+ staff</span>, supported EMR/IHMS software, and managed SAP B1 systems. This experience taught me what <span class="italic">"production"</span> really means—uptime matters, data integrity is non-negotiable.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="bg-white border-3 border-gray-900 p-4 retro-btn text-center">
+                            <div class="text-3xl font-bold text-tomato font-mono">200+</div>
+                            <div class="text-sm font-bold text-gray-600">Users Supported</div>
+                        </div>
+                        <div class="bg-white border-3 border-gray-900 p-4 retro-btn text-center">
+                            <div class="text-3xl font-bold text-mint-dark font-mono">99.9%</div>
+                            <div class="text-sm font-bold text-gray-600">Uptime Maintained</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-gray-900 text-white p-8 retro-card transform hover:scale-105 transition-transform">
+                        <h3 class="font-mono text-tomato text-sm mb-4">// CURRENT_FOCUS</h3>
+                        <ul class="space-y-3 font-mono text-sm">
+                            <li class="flex items-center gap-2">
+                                <span class="text-mint">→</span>
+                                <span>Building APIs that are fast & well-tested</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-mint">→</span>
+                                <span>Deep-diving into RAG systems</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-mint">→</span>
+                                <span>Vector embeddings & AI integration</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-mint">→</span>
+                                <span>Production-ready Django applications</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-tomato transform translate-x-2 translate-y-2"></div>
+                        <div class="relative bg-white border-3 border-gray-900 p-6">
+                            <div class="font-mono text-xs text-gray-500 mb-2">EDUCATION_LOG</div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center border-b-2 border-gray-100 pb-2">
+                                    <span class="font-bold">B.Sc. in CSE</span>
+                                    <span class="font-mono text-tomato">2023</span>
+                                </div>
+                                <div class="text-sm text-gray-600">Asian University of Bangladesh</div>
+                                <div class="font-mono text-sm bg-mint/20 inline-block px-2 py-1">CGPA: 3.623/4.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arsenal Section -->
+    <section id="arsenal" class="py-24 px-6 bg-gray-100 border-y-4 border-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900">
+                    <span class="text-mint-dark font-mono">02.</span> Arsenal
+                </h2>
+                <div class="h-1 flex-grow bg-gray-900 max-w-xs"></div>
+            </div>
+
+            <!-- Skill Categories -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="bg-white border-4 border-gray-900 p-6 retro-card group">
+                    <div class="w-14 h-14 bg-tomato border-3 border-gray-900 flex items-center justify-center mb-4 transform group-hover:rotate-12 transition-transform">
+                        <i data-lucide="server" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-mono">Backend</h3>
+                    <ul class="space-y-2 text-sm font-bold text-gray-600">
+                        <li class="flex items-center gap-2 hover:text-tomato transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-tomato rounded-full"></span>Python / Django
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-tomato transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-tomato rounded-full"></span>Django REST
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-tomato transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-tomato rounded-full"></span>FastAPI
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-tomato transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-tomato rounded-full"></span>Celery / Redis
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border-4 border-gray-900 p-6 retro-card group">
+                    <div class="w-14 h-14 bg-mint border-3 border-gray-900 flex items-center justify-center mb-4 transform group-hover:-rotate-12 transition-transform">
+                        <i data-lucide="database" class="w-8 h-8 text-gray-900"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-mono">Database</h3>
+                    <ul class="space-y-2 text-sm font-bold text-gray-600">
+                        <li class="flex items-center gap-2 hover:text-mint-dark transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-mint-dark rounded-full"></span>PostgreSQL
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-mint-dark transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-mint-dark rounded-full"></span>Redis
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-mint-dark transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-mint-dark rounded-full"></span>ChromaDB
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-mint-dark transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-mint-dark rounded-full"></span>SQL Optimization
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border-4 border-gray-900 p-6 retro-card group">
+                    <div class="w-14 h-14 bg-gray-800 border-3 border-gray-900 flex items-center justify-center mb-4 transform group-hover:rotate-12 transition-transform">
+                        <i data-lucide="brain" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-mono">AI & Data</h3>
+                    <ul class="space-y-2 text-sm font-bold text-gray-600">
+                        <li class="flex items-center gap-2 hover:text-gray-800 transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-gray-800 rounded-full"></span>LangChain
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-gray-800 transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-gray-800 rounded-full"></span>RAG Systems
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-gray-800 transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-gray-800 rounded-full"></span>OpenAI API
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-gray-800 transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-gray-800 rounded-full"></span>Vector Embeddings
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border-4 border-gray-900 p-6 retro-card group">
+                    <div class="w-14 h-14 bg-gray-400 border-3 border-gray-900 flex items-center justify-center mb-4 transform group-hover:-rotate-12 transition-transform">
+                        <i data-lucide="wrench" class="w-8 h-8 text-gray-900"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 font-mono">DevOps</h3>
+                    <ul class="space-y-2 text-sm font-bold text-gray-600">
+                        <li class="flex items-center gap-2 hover:text-gray-600 transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>Docker
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-gray-600 transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>GitHub Actions
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-gray-600 transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>Linux / Nginx
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-gray-600 transition-colors cursor-default">
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>SAP B1
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Proficiency Bars -->
+            <div class="bg-white border-4 border-gray-900 p-8 retro-card mb-12">
+                <h3 class="text-2xl font-bold mb-8 flex items-center gap-3 font-mono">
+                    <i data-lucide="bar-chart-2" class="w-6 h-6 text-tomato"></i>
+                    Proficiency Levels
+                </h3>
+                
+                <div class="grid md:grid-cols-2 gap-x-12 gap-y-6">
+                    <template x-for="skill in skills">
+                        <div class="group cursor-default">
+                            <div class="flex justify-between items-center mb-2 font-mono text-sm font-bold">
+                                <span class="text-gray-900 group-hover:text-tomato transition-colors" x-text="skill.name"></span>
+                                <span class="text-gray-500" x-text="skill.level + '%'"></span>
+                            </div>
+                            <div class="h-4 bg-gray-200 border-2 border-gray-900 relative overflow-hidden">
+                                <div class="h-full skill-bar-fill relative"
+                                     :class="skill.color"
+                                     :style="`width: 0%`"
+                                     x-intersect.once="$el.style.width = skill.level + '%'">
+                                    <div class="absolute inset-0 bg-white/20 animate-[scan_2s_linear_infinite]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="bg-gray-900 text-white p-8 retro-card border-mint border-4">
+                <h3 class="text-2xl font-bold mb-8 flex items-center gap-3 font-mono text-mint">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                    Certifications & Credentials
+                </h3>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <template x-for="cert in certifications">
+                        <div class="bg-white text-gray-900 p-4 border-3 border-gray-900 retro-btn flex items-start gap-4 group hover:bg-gray-50">
+                            <div class="w-12 h-12 bg-gray-100 border-2 border-gray-900 flex items-center justify-center flex-shrink-0 group-hover:bg-tomato group-hover:text-white transition-colors">
+                                <i :data-lucide="cert.icon" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h4 class="font-bold font-mono" x-text="cert.name"></h4>
+                                    <span x-show="cert.status === 'progress'" 
+                                          class="px-2 py-0.5 bg-tomato text-white text-xs font-mono animate-pulse">
+                                        IN PROGRESS
+                                    </span>
+                                </div>
+                                <p class="text-gray-600 text-sm" x-text="cert.issuer"></p>
+                                <p class="text-gray-400 text-xs font-mono mt-1" x-text="cert.date"></p>
+                            </div>
+                            <div x-show="cert.status === 'completed'" class="text-mint-dark">
+                                <i data-lucide="badge-check" class="w-6 h-6"></i>
+                            </div>
+                            <div x-show="cert.status === 'progress'" class="text-tomato animate-spin">
+                                <i data-lucide="loader" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Additional Skills Tags -->
+            <div class="mt-12 text-center">
+                <h3 class="text-lg font-bold mb-6 font-mono text-gray-600">Also Proficient With</h3>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <template x-for="tag in ['HTMX', 'Alpine.js', 'Tailwind CSS', 'WebSockets', 'JWT Auth', 'Stripe API', 'Unit Testing', 'CI/CD', 'Git', 'Linux Admin', 'Nginx', 'Celery']">
+                        <span class="px-4 py-2 bg-white border-3 border-gray-900 font-mono text-sm font-bold hover:bg-tomato hover:text-white hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all cursor-default transform hover:-translate-y-1" x-text="tag"></span>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900">
+                    <span class="text-tomato font-mono">03.</span> Experience
+                </h2>
+                <div class="h-1 flex-grow bg-gray-900 max-w-xs"></div>
+            </div>
+
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 top-0 bottom-0 w-1 bg-gray-900 md:left-1/2 md:-ml-0.5"></div>
+
+                <!-- Job 1 -->
+                <div class="relative mb-12 md:grid md:grid-cols-2 md:gap-12 items-center group">
+                    <div class="md:text-right md:pr-12 pl-20 md:pl-0 relative">
+                        <div class="absolute left-0 md:left-auto md:right-0 top-0 w-16 h-16 bg-tomato border-4 border-gray-900 flex items-center justify-center z-10 transform group-hover:rotate-12 transition-transform md:translate-x-1/2">
+                            <i data-lucide="briefcase" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="bg-white border-4 border-gray-900 p-6 retro-card inline-block text-left w-full">
+                            <div class="flex flex-wrap items-baseline gap-2 mb-2">
+                                <h3 class="text-xl font-bold font-mono">IT Systems Specialist</h3>
+                                <span class="text-tomato font-bold">@ Ispahani Islamia</span>
+                            </div>
+                            <p class="font-mono text-sm text-gray-500 mb-4 bg-gray-100 inline-block px-2 py-1">2023 — 2024</p>
+                            <ul class="space-y-2 text-gray-700 text-sm">
+                                <li class="flex gap-2">
+                                    <span class="text-tomato font-bold">▸</span>
+                                    <span>Maintained IT infrastructure for 200+ hospital staff with 99.9% uptime</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-tomato font-bold">▸</span>
+                                    <span>Managed SAP B1 operations and provided technical support</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="text-tomato font-bold">▸</span>
+                                    <span>Configured network infrastructure and troubleshooting</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="hidden md:block"></div>
+                </div>
+
+                <!-- Education -->
+                <div class="relative mb-12 md:grid md:grid-cols-2 md:gap-12 items-center group">
+                    <div class="hidden md:block"></div>
+                    <div class="md:pl-12 pl-20 relative">
+                        <div class="absolute left-0 md:-left-8 top-0 w-16 h-16 bg-mint border-4 border-gray-900 flex items-center justify-center z-10 transform group-hover:-rotate-12 transition-transform">
+                            <i data-lucide="graduation-cap" class="w-8 h-8 text-gray-900"></i>
+                        </div>
+                        <div class="bg-white border-4 border-gray-900 p-6 retro-card inline-block w-full">
+                            <h3 class="text-xl font-bold font-mono mb-2">B.Sc. in CSE</h3>
+                            <p class="text-gray-600 font-bold mb-1">Asian University of Bangladesh</p>
+                            <p class="font-mono text-sm text-gray-500 mb-2">Graduated 2023</p>
+                            <div class="inline-block bg-mint/30 px-3 py-1 font-mono text-sm font-bold border-2 border-gray-900">
+                                CGPA: 3.623/4.00
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HSC -->
+                <div class="relative md:grid md:grid-cols-2 md:gap-12 items-center group">
+                    <div class="md:text-right md:pr-12 pl-20 md:pl-0 relative">
+                        <div class="absolute left-0 md:left-auto md:right-0 top-0 w-16 h-16 bg-gray-400 border-4 border-gray-900 flex items-center justify-center z-10 transform group-hover:rotate-12 transition-transform md:translate-x-1/2">
+                            <i data-lucide="school" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="bg-white border-4 border-gray-900 p-6 retro-card inline-block text-left w-full">
+                            <h3 class="text-xl font-bold font-mono mb-2">HSC in Science</h3>
+                            <p class="text-gray-600 font-bold mb-1">Singair Degree College</p>
+                            <p class="font-mono text-sm text-gray-500 mb-2">Graduated 2019</p>
+                            <div class="inline-block bg-gray-200 px-3 py-1 font-mono text-sm font-bold border-2 border-gray-900">
+                                GPA: 3.83/5.00
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 bg-gray-100 border-y-4 border-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900">
+                    <span class="text-mint-dark font-mono">04.</span> Projects
+                </h2>
+                <div class="h-1 flex-grow bg-gray-900 max-w-xs"></div>
+            </div>
+
+            <div class="space-y-16">
+                <!-- Project 1 -->
+                <div class="grid md:grid-cols-2 gap-8 items-center group">
+                    <div class="order-2 md:order-1 space-y-4">
+                        <div class="inline-block bg-tomato text-white px-3 py-1 font-mono text-sm font-bold border-2 border-gray-900 transform -rotate-2">
+                            Featured Project
+                        </div>
+                        <h3 class="text-3xl font-bold font-mono group-hover:text-tomato transition-colors">RAG Knowledge Assistant</h3>
+                        <div class="bg-white border-4 border-gray-900 p-6 retro-card">
+                            <p class="text-gray-700 leading-relaxed">
+                                A production-ready chatbot that answers questions based on uploaded documents. 
+                                Implements retrieval-augmented generation to reduce hallucinations and provide 
+                                source citations for every answer.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-200 border-2 border-gray-900 font-mono text-xs font-bold">Python</span>
+                            <span class="px-3 py-1 bg-gray-200 border-2 border-gray-900 font-mono text-xs font-bold">LangChain</span>
+                            <span class="px-3 py-1 bg-gray-200 border-2 border-gray-900 font-mono text-xs font-bold">ChromaDB</span>
+                            <span class="px-3 py-1 bg-gray-200 border-2 border-gray-900 font-mono text-xs font-bold">OpenAI</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="p-3 bg-gray-900 text-white border-2 border-gray-900 hover:bg-tomato transition-colors retro-btn">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="p-3 bg-white text-gray-900 border-2 border-gray-900 hover:bg-mint transition-colors retro-btn">
+                                <i data-lucide="external-link" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 relative">
+                        <div class="absolute inset-0 bg-tomato transform translate-x-4 translate-y-4 border-4 border-gray-900"></div>
+                        <div class="relative bg-white border-4 border-gray-900 aspect-video flex items-center justify-center overflow-hidden group-hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-shadow">
+                            <div class="absolute inset-0 bg-gradient-to-br from-tomato/20 to-mint/20"></div>
+                            <i data-lucide="bot" class="w-24 h-24 text-gray-900 transform group-hover:scale-110 transition-transform"></i>
+                            <div class="absolute bottom-4 right-4 bg-white border-2 border-gray-900 px-3 py-1 font-mono text-xs">
+                                AI_CHAT_V1.0
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="grid md:grid-cols-2 gap-8 items-center group">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-mint transform -translate-x-4 translate-y-4 border-4 border-gray-900"></div>
+                        <div class="relative bg-white border-4 border-gray-900 aspect-video flex items-center justify-center overflow-hidden group-hover:shadow-[-8px_8px_0px_0px_rgba(0,0,0,1)] transition-shadow">
+                            <div class="absolute inset-0 bg-gradient-to-br from-mint/20 to-gray-400/20"></div>
+                            <i data-lucide="message-square" class="w-24 h-24 text-gray-900 transform group-hover:scale-110 transition-transform"></i>
+                            <div class="absolute bottom-4 left-4 bg-white border-2 border-gray-900 px-3 py-1 font-mono text-xs">
+                                REALTIME_COLLAB
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="inline-block bg-mint text-gray-900 px-3 py-1 font-mono text-sm font-bold border-2 border-gray-900 transform rotate-2">
+                            Featured Project
+                        </div>
+                        <h3 class="text-3xl font-bold font-mono group-hover:text-mint-dark transition-colors">Real-Time Collaboration Platform</h3>
+                        <div class="bg-white border-4 border-gray-900 p-6 retro-card">
+                            <p class="text-gray-700 leading-relaxed">
+                                A Django-based platform with WebSocket support for real-time updates. 
+                                Features HTMX for dynamic interactions without heavy JavaScript frameworks, 
+                                demonstrating modern server-side rendering patterns.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-200 border-2 border-gray-900 font-mono text-xs font-bold">Django</span>
+                            <span class="px-3 py-1 bg-gray-200 border-2 border-gray-900 font-mono text-xs font-bold">Channels</span>
+                            <span class="px-3 py-1 bg-gray-200 border-2 border-gray-900 font-mono text-xs font-bold">Redis</span>
+                            <span class="px-3 py-1 bg-gray-200 border-2 border-gray-900 font-mono text-xs font-bold">HTMX</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="p-3 bg-gray-900 text-white border-2 border-gray-900 hover:bg-tomato transition-colors retro-btn">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="p-3 bg-white text-gray-900 border-2 border-gray-900 hover:bg-mint transition-colors retro-btn">
+                                <i data-lucide="external-link" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16">
+                <a href="projects.html" class="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white font-mono font-bold retro-btn hover:bg-tomato text-lg">
+                    View Full Project Archive
+                    <i data-lucide="arrow-right" class="w-5 h-5 animate-pulse"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gray-900"></div>
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, #FF6347 35px, #FF6347 70px);"></div>
+        </div>
+        
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <p class="text-mint font-mono text-sm mb-4 tracking-widest">05. What's Next?</p>
+            <h2 class="text-5xl md:text-7xl font-bold text-white mb-6 glitch-text" data-text="Get In Touch">Get In Touch</h2>
+            <p class="text-gray-400 text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+                I'm currently looking for new opportunities as a <span class="text-tomato font-bold">Backend Engineer</span> or 
+                <span class="text-mint font-bold">AI Implementation Specialist</span>. 
+                Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            </p>
+            
+            <a href="mailto:nayemsb12@gmail.com" 
+               class="inline-block px-12 py-6 bg-white text-gray-900 font-mono font-bold text-xl retro-btn hover:bg-tomato hover:text-white border-4 border-white transform hover:scale-105 transition-transform">
+                Say Hello
+            </a>
+            
+            <div class="mt-12 flex justify-center gap-6">
+                <a href="https://github.com/Md-Nayem-Hossain-20" class="w-12 h-12 bg-gray-800 border-2 border-gray-600 flex items-center justify-center text-white hover:bg-tomato hover:border-tomato transition-all transform hover:-translate-y-1">
+                    <i data-lucide="github" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="w-12 h-12 bg-gray-800 border-2 border-gray-600 flex items-center justify-center text-white hover:bg-mint hover:text-gray-900 hover:border-mint transition-all transform hover:-translate-y-1">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="w-12 h-12 bg-gray-800 border-2 border-gray-600 flex items-center justify-center text-white hover:bg-white hover:text-gray-900 hover:border-white transition-all transform hover:-translate-y-1">
+                    <i data-lucide="twitter" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 bg-gray-950 border-t-4 border-tomato text-center">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-500 font-mono text-sm">
+                Designed & Built by <span class="text-white font-bold">Md Nayem Hossain</span>
+            </p>
+            <p class="text-gray-600 font-mono text-xs">
+                © 2026 Md Nayem Hossain ♥. All rights reserved. <span class="text-tomato">Built with retro vibes.</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-shake');
+                    setTimeout(() => {
+                        entry.target.classList.remove('animate-shake');
+                    }, 500);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.retro-card').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>

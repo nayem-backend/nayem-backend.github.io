@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Archive | Md Nayem Hossain</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tomato: {
+                            DEFAULT: '#FF6347',
+                            light: '#FF8C69',
+                            dark: '#CD5C5C',
+                            pale: '#FFA07A',
+                        },
+                        mint: {
+                            DEFAULT: '#00FF7F',
+                            dark: '#00CC66',
+                            light: '#7FFFD4',
+                            pale: '#98FB98',
+                        }
+                    },
+                    animation: {
+                        'glitch': 'glitch 1s linear infinite',
+                        'scan': 'scan 4s linear infinite',
+                        'blink': 'blink 1s step-end infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                        'pulse-border': 'pulse-border 2s infinite',
+                    },
+                    keyframes: {
+                        glitch: {
+                            '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
+                            '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
+                            '62%': { transform: 'translate(0,0) skew(5deg)' },
+                        },
+                        scan: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' },
+                        },
+                        'pulse-border': {
+                            '0%, 100%': { borderColor: 'rgb(0, 255, 127)' },
+                            '50%': { borderColor: 'rgb(255, 99, 71)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glitch-text {
+            position: relative;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #00FF7F;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #FF6347;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(78px, 9999px, 23px, 0); }
+            40% { clip: rect(12px, 9999px, 76px, 0); }
+            60% { clip: rect(85px, 9999px, 43px, 0); }
+            80% { clip: rect(56px, 9999px, 18px, 0); }
+            100% { clip: rect(34px, 9999px, 67px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(12px, 9999px, 45px, 0); }
+            40% { clip: rect(78px, 9999px, 12px, 0); }
+            60% { clip: rect(34px, 9999px, 78px, 0); }
+            80% { clip: rect(89px, 9999px, 34px, 0); }
+            100% { clip: rect(23px, 9999px, 89px, 0); }
+        }
+
+        .retro-card {
+            box-shadow: 6px 6px 0px 0px #111827;
+            transition: all 0.2s ease;
+        }
+        
+        .retro-card:hover {
+            box-shadow: 10px 10px 0px 0px #FF6347;
+            transform: translate(-4px, -4px);
+        }
+
+        .retro-btn {
+            box-shadow: 4px 4px 0px 0px #111827;
+            transition: all 0.1s ease;
+            border: 3px solid #111827;
+        }
+        
+        .retro-btn:hover {
+            box-shadow: 6px 6px 0px 0px #00FF7F;
+            transform: translate(-2px, -2px);
+        }
+        
+        .retro-btn:active {
+            box-shadow: 0px 0px 0px 0px #111827;
+            transform: translate(4px, 4px);
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn.active {
+            background-color: #111827;
+            color: white;
+            box-shadow: 4px 4px 0px 0px #FF6347;
+        }
+
+        .modal-enter {
+            animation: modalEnter 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes modalEnter {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3F4F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111827;
+            border: 3px solid #F3F4F6;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6347;
+        }
+
+        .tag-tomato { background-color: #FF6347; color: white; }
+        .tag-mint { background-color: #00FF7F; color: #111827; }
+        .tag-gray { background-color: #6B7280; color: white; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased overflow-x-hidden" x-data="{ 
+    scrollY: 0,
+    mobileMenu: false,
+    searchQuery: '',
+    selectedCategory: 'all',
+    selectedProject: null,
+    showModal: false,
+    categories: ['all', 'backend', 'ai-ml', 'fullstack', 'devops', 'automation'],
+    projects: [
+        {
+            id: 1,
+            title: 'E-Commerce Microservices',
+            category: 'backend',
+            description: 'Scalable e-commerce platform built with Django microservices architecture, handling 10k+ daily transactions.',
+            longDescription: 'A comprehensive microservices-based e-commerce solution featuring user authentication, product catalog, shopping cart, payment processing, and order management. Implemented with Django REST Framework, PostgreSQL, Redis caching, and Docker containers. Includes comprehensive API documentation and automated testing.',
+            tech: ['Django', 'PostgreSQL', 'Redis', 'Docker', 'RabbitMQ'],
+            github: 'https://github.com/nayem/ecommerce-microservices',
+            live: 'https://shop-demo.nayem.dev',
+            image: 'shopping-cart',
+            color: 'tomato',
+            year: '2024',
+            featured: true
+        },
+        {
+            id: 2,
+            title: 'AI Document Analyzer',
+            category: 'ai-ml',
+            description: 'NLP-powered document analysis tool using transformer models for entity extraction and sentiment analysis.',
+            longDescription: 'Enterprise-grade document processing system that leverages Hugging Face transformers and spaCy for intelligent document analysis. Features include automatic entity recognition, sentiment scoring, keyword extraction, and summary generation. Built with FastAPI for high-performance async processing.',
+            tech: ['Python', 'FastAPI', 'Transformers', 'spaCy', 'MongoDB'],
+            github: 'https://github.com/nayem/ai-document-analyzer',
+            live: null,
+            image: 'file-text',
+            color: 'mint',
+            year: '2024',
+            featured: false
+        },
+        {
+            id: 3,
+            title: 'Hospital Management System',
+            category: 'fullstack',
+            description: 'Full-featured HMS with appointment scheduling, patient records, billing, and pharmacy management.',
+            longDescription: 'Comprehensive healthcare management solution developed for mid-sized hospitals. Features include patient registration, electronic health records (EHR), appointment scheduling with automated reminders, billing and insurance processing, pharmacy inventory, and reporting dashboards. Built with Django and HTMX for server-side rendering.',
+            tech: ['Django', 'HTMX', 'Alpine.js', 'PostgreSQL', 'Celery'],
+            github: 'https://github.com/nayem/hospital-management',
+            live: 'https://hms-demo.nayem.dev',
+            image: 'activity',
+            color: 'tomato',
+            year: '2023',
+            featured: true
+        },
+        {
+            id: 4,
+            title: 'Infrastructure as Code',
+            category: 'devops',
+            description: 'Terraform and Ansible configurations for automated cloud infrastructure deployment.',
+            longDescription: 'Complete Infrastructure as Code (IaC) repository for deploying scalable web applications on AWS. Includes Terraform modules for VPC, EC2, RDS, S3, and ECS. Ansible playbooks for server configuration, security hardening, and application deployment. Features automated CI/CD pipelines with GitHub Actions.',
+            tech: ['Terraform', 'Ansible', 'AWS', 'GitHub Actions', 'Docker'],
+            github: 'https://github.com/nayem/iac-templates',
+            live: null,
+            image: 'cloud',
+            color: 'gray',
+            year: '2024',
+            featured: false
+        },
+        {
+            id: 5,
+            title: 'Automated Testing Framework',
+            category: 'automation',
+            description: 'End-to-end testing automation with Selenium and pytest for web applications.',
+            longDescription: 'Robust testing framework supporting Selenium WebDriver for UI testing, pytest for unit and integration tests, and Allure for reporting. Features parallel test execution, automatic screenshot capture on failure, CI/CD integration, and support for multiple browsers. Includes Page Object Model implementation.',
+            tech: ['Python', 'Selenium', 'pytest', 'Allure', 'Docker'],
+            github: 'https://github.com/nayem/testing-framework',
+            live: null,
+            image: 'check-circle',
+            color: 'mint',
+            year: '2023',
+            featured: false
+        },
+        {
+            id: 6,
+            title: 'Real-Time Analytics Dashboard',
+            category: 'fullstack',
+            description: 'Live data visualization dashboard using WebSockets and Chart.js for monitoring server metrics.',
+            longDescription: 'High-performance real-time monitoring dashboard consuming metrics from various sources via WebSockets. Features customizable widgets, historical data analysis, alerting system, and user authentication. Backend built with Django Channels and Redis pub/sub. Frontend uses Chart.js and HTMX for dynamic updates.',
+            tech: ['Django Channels', 'Redis', 'Chart.js', 'HTMX', 'PostgreSQL'],
+            github: 'https://github.com/nayem/analytics-dashboard',
+            live: 'https://analytics-demo.nayem.dev',
+            image: 'bar-chart-2',
+            color: 'tomato',
+            year: '2024',
+            featured: true
+        },
+        {
+            id: 7,
+            title: 'Smart Email Classifier',
+            category: 'ai-ml',
+            description: 'ML-based email categorization system using scikit-learn and NLTK for spam detection and priority sorting.',
+            longDescription: 'Intelligent email processing system that automatically categorizes incoming emails using machine learning. Features spam detection, priority scoring, sentiment analysis, and auto-tagging. Trained on custom datasets using scikit-learn. Includes web interface for manual training and feedback loop.',
+            tech: ['Python', 'scikit-learn', 'NLTK', 'FastAPI', 'SQLite'],
+            github: 'https://github.com/nayem/email-classifier',
+            live: null,
+            image: 'mail',
+            color: 'gray',
+            year: '2023',
+            featured: false
+        },
+        {
+            id: 8,
+            title: 'API Gateway Service',
+            category: 'backend',
+            description: 'High-performance API gateway with rate limiting, authentication, and request routing.',
+            longDescription: 'Centralized API gateway built with FastAPI providing unified entry point for microservices. Features include JWT authentication, rate limiting with Redis, request/response transformation, caching, load balancing, and comprehensive logging. Supports both REST and GraphQL endpoints.',
+            tech: ['FastAPI', 'Redis', 'Docker', 'Nginx', 'PostgreSQL'],
+            github: 'https://github.com/nayem/api-gateway',
+            live: null,
+            image: 'server',
+            color: 'mint',
+            year: '2024',
+            featured: false
+        },
+        {
+            id: 9,
+            title: 'Task Queue Manager',
+            category: 'automation',
+            description: 'Distributed task processing system using Celery and Redis for background job management.',
+            longDescription: 'Enterprise task queue management system handling millions of background jobs daily. Features priority queues, job scheduling, retry mechanisms, monitoring dashboard, and worker auto-scaling. Includes flower integration for real-time monitoring and custom retry policies.',
+            tech: ['Celery', 'Redis', 'Django', 'Flower', 'Docker'],
+            github: 'https://github.com/nayem/task-queue-manager',
+            live: 'https://tasks-demo.nayem.dev',
+            image: 'list',
+            color: 'tomato',
+            year: '2023',
+            featured: false
+        },
+        {
+            id: 10,
+            title: 'Backup Automation Tool',
+            category: 'devops',
+            description: 'Automated backup solution with encryption, compression, and cloud storage integration.',
+            longDescription: 'Comprehensive backup automation tool supporting multiple databases and file systems. Features incremental backups, AES-256 encryption, compression, retention policies, and cloud storage upload (AWS S3, Google Cloud). Includes monitoring, alerting, and restore functionality.',
+            tech: ['Python', 'AWS S3', 'PostgreSQL', 'Cryptography', 'systemd'],
+            github: 'https://github.com/nayem/backup-automation',
+            live: null,
+            image: 'archive',
+            color: 'gray',
+            year: '2024',
+            featured: false
+        },
+        {
+            id: 11,
+            title: 'Chat Application',
+            category: 'fullstack',
+            description: 'Real-time messaging app with WebSockets, file sharing, and end-to-end encryption.',
+            longDescription: 'Secure real-time chat application featuring direct messaging, group chats, file sharing, voice messages, and end-to-end encryption. Built with Django Channels for WebSocket support. Includes typing indicators, read receipts, message search, and push notifications.',
+            tech: ['Django Channels', 'Redis', 'WebRTC', 'PostgreSQL', 'React'],
+            github: 'https://github.com/nayem/chat-app',
+            live: 'https://chat-demo.nayem.dev',
+            image: 'message-circle',
+            color: 'mint',
+            year: '2024',
+            featured: true
+        },
+        {
+            id: 12,
+            title: 'Code Review Bot',
+            category: 'automation',
+            description: 'GitHub bot for automated code review using static analysis and ML-based suggestions.',
+            longDescription: 'Intelligent GitHub App providing automated code reviews on pull requests. Integrates with pylint, black, and mypy for Python code quality. Uses OpenAI API for intelligent suggestions and security vulnerability detection. Includes custom rule configuration and team analytics.',
+            tech: ['Python', 'GitHub API', 'OpenAI', 'Docker', 'FastAPI'],
+            github: 'https://github.com/nayem/code-review-bot',
+            live: null,
+            image: 'git-pull-request',
+            color: 'tomato',
+            year: '2024',
+            featured: false
+        }
+    ],
+    get filteredProjects() {
+        return this.projects.filter(project => {
+            const matchesCategory = this.selectedCategory === 'all' || project.category === this.selectedCategory;
+            const matchesSearch = project.title.toLowerCase().includes(this.searchQuery.toLowerCase()) || 
+                                project.description.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+                                project.tech.some(t => t.toLowerCase().includes(this.searchQuery.toLowerCase()));
+            return matchesCategory && matchesSearch;
+        });
+    },
+    get featuredProjects() {
+        return this.projects.filter(p => p.featured);
+    }
+}" 
+
+@scroll.window="scrollY = window.pageYOffset"
+@mousemove.window="cursorX = $event.clientX; cursorY = $event.clientY; showCursor = true">
+
+    <!-- Custom Cursor -->
+    <div x-show="showCursor" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-0"
+         x-transition:enter-end="opacity-100 scale-100"
+         class="fixed w-8 h-8 pointer-events-none z-[10000] mix-blend-difference hidden md:block"
+         :style="`transform: translate(${cursorX - 16}px, ${cursorY - 16}px)`">
+        <div class="w-full h-full border-2 border-white rounded-full animate-pulse"></div>
+    </div>
+
+    <!-- Effects -->
+    <div class="scanline"></div>
+    <div class="noise"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b-4 border-gray-900 transition-all duration-300" :class="{ 'border-tomato': scrollY > 50 }">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="./index.html" class="font-mono font-bold text-2xl tracking-tighter hover:text-tomato transition-colors relative group">
+                <span class="glitch-text" data-text="nayem.dev">nayem.dev</span>
+                <span class="absolute -bottom-1 left-0 w-0 h-1 bg-tomato transition-all group-hover:w-full"></span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-1">
+                <a href="./index.html#about" class="px-4 py-2 font-mono text-sm font-bold hover:bg-gray-900 hover:text-white transition-all border-2 border-transparent hover:border-gray-900">01. About</a>
+                <a href="./index.html#arsenal" class="px-4 py-2 font-mono text-sm font-bold hover:bg-gray-900 hover:text-white transition-all border-2 border-transparent hover:border-gray-900">02. Arsenal</a>
+                <a href="./index.html#experience" class="px-4 py-2 font-mono text-sm font-bold hover:bg-gray-900 hover:text-white transition-all border-2 border-transparent hover:border-gray-900">03. Experience</a>
+                <a href="#" class="px-4 py-2 font-mono text-sm font-bold bg-gray-900 text-white border-2 border-gray-900 relative overflow-hidden group">
+                    <span class="relative z-10">04. Projects</span>
+                    <div class="absolute inset-0 bg-tomato transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </a>
+                <a href="./index.html#contact" class="px-4 py-2 font-mono text-sm font-bold hover:bg-gray-900 hover:text-white transition-all border-2 border-transparent hover:border-gray-900">05. Contact</a>
+            </div>
+
+            <button @click="mobileMenu = !mobileMenu" class="md:hidden p-2 border-3 border-gray-900 retro-btn bg-white">
+                <i data-lucide="menu" x-show="!mobileMenu" class="w-6 h-6"></i>
+                <i data-lucide="x" x-show="mobileMenu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div x-show="mobileMenu" x-transition class="md:hidden bg-white border-b-4 border-gray-900">
+            <div class="px-6 py-4 space-y-2">
+                <a href="./index.html" class="block py-3 font-mono font-bold border-b-2 border-gray-200 hover:text-tomato">← Back to Home</a>
+                <a href="./index.html#about" class="block py-3 font-mono font-bold border-b-2 border-gray-200 hover:text-tomato">01. About</a>
+                <a href="./index.html#arsenal" class="block py-3 font-mono font-bold border-b-2 border-gray-200 hover:text-tomato">02. Arsenal</a>
+                <a href="./index.html#experience" class="block py-3 font-mono font-bold border-b-2 border-gray-200 hover:text-tomato">03. Experience</a>
+                <a href="#" class="block py-3 font-mono font-bold text-tomato bg-gray-100 px-2">04. Projects (Current)</a>
+                <a href="./index.html#contact" class="block py-3 font-mono font-bold border-b-2 border-gray-200 hover:text-tomato">05. Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-12 px-6 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, #FF6347 35px, #FF6347 70px);"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
+                <div>
+                    <p class="text-mint font-mono text-sm mb-2 tracking-widest">04. ARCHIVE</p>
+                    <h1 class="text-5xl md:text-7xl font-bold glitch-text mb-4" data-text="All Projects">All Projects</h1>
+                    <p class="text-gray-400 text-xl max-w-2xl">
+                        A comprehensive collection of my work spanning backend systems, AI/ML implementations, DevOps automation, and full-stack applications.
+                    </p>
+                </div>
+                <div class="bg-white text-gray-900 p-4 border-4 border-gray-900 retro-card">
+                    <div class="font-mono text-sm text-gray-500 mb-1">TOTAL PROJECTS</div>
+                    <div class="text-4xl font-bold text-tomato" x-text="projects.length"></div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                <div class="bg-gray-800 border-2 border-gray-700 p-4 text-center">
+                    <div class="text-2xl font-bold text-tomato" x-text="projects.filter(p => p.category === 'backend').length"></div>
+                    <div class="font-mono text-xs text-gray-400">Backend</div>
+                </div>
+                <div class="bg-gray-800 border-2 border-gray-700 p-4 text-center">
+                    <div class="text-2xl font-bold text-mint" x-text="projects.filter(p => p.category === 'ai-ml').length"></div>
+                    <div class="font-mono text-xs text-gray-400">AI/ML</div>
+                </div>
+                <div class="bg-gray-800 border-2 border-gray-700 p-4 text-center">
+                    <div class="text-2xl font-bold text-white" x-text="projects.filter(p => p.category === 'fullstack').length"></div>
+                    <div class="font-mono text-xs text-gray-400">Full Stack</div>
+                </div>
+                <div class="bg-gray-800 border-2 border-gray-700 p-4 text-center">
+                    <div class="text-2xl font-bold text-gray-400" x-text="projects.filter(p => p.category === 'devops' || p.category === 'automation').length"></div>
+                    <div class="font-mono text-xs text-gray-400">DevOps/Auto</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="bg-tomato text-white py-3 border-y-4 border-gray-900 overflow-hidden">
+        <div class="marquee-container">
+            <div class="marquee-content font-mono text-lg font-bold flex items-center gap-8">
+                <span>PROJECT ARCHIVE</span>
+                <span class="text-gray-900">●</span>
+                <span>BACKEND SYSTEMS</span>
+                <span class="text-gray-900">●</span>
+                <span>AI IMPLEMENTATIONS</span>
+                <span class="text-gray-900">●</span>
+                <span>DEVOPS AUTOMATION</span>
+                <span class="text-gray-900">●</span>
+                <span>FULL STACK APPS</span>
+                <span class="text-gray-900">●</span>
+                <span>PROJECT ARCHIVE</span>
+                <span class="text-gray-900">●</span>
+                <span>BACKEND SYSTEMS</span>
+                <span class="text-gray-900">●</span>
+                <span>AI IMPLEMENTATIONS</span>
+                <span class="text-gray-900">●</span>
+                <span>DEVOPS AUTOMATION</span>
+                <span class="text-gray-900">●</span>
+                <span>FULL STACK APPS</span>
+                <span class="text-gray-900">●</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls Section -->
+    <section class="py-8 px-6 bg-gray-100 border-b-4 border-gray-900 sticky top-20 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                <!-- Search -->
+                <div class="relative w-full md:w-96">
+                    <input 
+                        type="text" 
+                        x-model="searchQuery"
+                        placeholder="Search projects..." 
+                        class="w-full px-4 py-3 pl-12 bg-white border-3 border-gray-900 font-mono focus:outline-none focus:shadow-[4px_4px_0px_0px_#FF6347] transition-shadow"
+                    >
+                    <i data-lucide="search" class="w-5 h-5 absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 justify-center">
+                    <template x-for="cat in categories">
+                        <button 
+                            @click="selectedCategory = cat"
+                            class="px-4 py-2 font-mono text-sm font-bold border-3 border-gray-900 transition-all capitalize filter-btn"
+                            :class="{ 'active': selectedCategory === cat, 'bg-white hover:bg-gray-100': selectedCategory !== cat }"
+                            x-text="cat === 'ai-ml' ? 'AI/ML' : cat === 'all' ? 'All Projects' : cat">
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Results Count -->
+            <div class="mt-4 font-mono text-sm text-gray-600 flex justify-between items-center">
+                <span x-show="searchQuery">Search results for: <span class="font-bold text-tomato" x-text="searchQuery"></span></span>
+                <span class="ml-auto">Showing <span class="font-bold text-gray-900" x-text="filteredProjects.length"></span> projects</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-12 px-6 min-h-screen">
+        <div class="max-w-7xl mx-auto">
+            <!-- Empty State -->
+            <div x-show="filteredProjects.length === 0" class="text-center py-20">
+                <div class="inline-block p-8 bg-white border-4 border-gray-900 retro-card">
+                    <i data-lucide="search-x" class="w-16 h-16 text-gray-400 mx-auto mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">No projects found</h3>
+                    <p class="text-gray-600 mb-4">Try adjusting your search or filter criteria</p>
+                    <button @click="searchQuery = ''; selectedCategory = 'all'" class="px-6 py-3 bg-tomato text-white font-mono font-bold retro-btn">
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="masonry-grid">
+                <template x-for="project in filteredProjects" :key="project.id">
+                    <div class="masonry-item">
+                        <div class="bg-white border-4 border-gray-900 retro-card overflow-hidden group cursor-pointer"
+                             @click="selectedProject = project; showModal = true">
+                            
+                            <!-- Image/Icon Area -->
+                            <div class="h-48 bg-gray-100 border-b-4 border-gray-900 relative overflow-hidden flex items-center justify-center">
+                                <div class="absolute inset-0" :class="'bg-' + project.color + '/10'"></div>
+                                <i :data-lucide="project.image" class="w-20 h-20 text-gray-900 transform group-hover:scale-110 transition-transform duration-300"></i>
+                                
+                                <!-- Year Badge -->
+                                <div class="absolute top-4 right-4 bg-gray-900 text-white px-3 py-1 font-mono text-xs font-bold border-2 border-white">
+                                    <span x-text="project.year"></span>
+                                </div>
+
+                                <!-- Featured Badge -->
+                                <div x-show="project.featured" class="absolute top-4 left-4 bg-tomato text-white px-3 py-1 font-mono text-xs font-bold border-2 border-white animate-pulse">
+                                    FEATURED
+                                </div>
+
+                                <!-- Hover Overlay -->
+                                <div class="absolute inset-0 bg-gray-900/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <span class="text-white font-mono font-bold border-2 border-white px-4 py-2">View Details →</span>
+                                </div>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="text-xs font-mono font-bold px-2 py-1 border-2 border-gray-900 uppercase" 
+                                          :class="project.category === 'backend' ? 'bg-tomato text-white' : project.category === 'ai-ml' ? 'bg-mint text-gray-900' : 'bg-gray-200 text-gray-900'"
+                                          x-text="project.category === 'ai-ml' ? 'AI/ML' : project.category">
+                                    </span>
+                                </div>
+                                
+                                <h3 class="text-xl font-bold mb-2 group-hover:text-tomato transition-colors font-mono" x-text="project.title"></h3>
+                                <p class="text-gray-600 text-sm mb-4 line-clamp-2" x-text="project.description"></p>
+                                
+                                <!-- Tech Stack -->
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <template x-for="tech in project.tech.slice(0, 3)">
+                                        <span class="text-xs font-mono bg-gray-100 border border-gray-300 px-2 py-1" x-text="tech"></span>
+                                    </template>
+                                    <span x-show="project.tech.length > 3" class="text-xs font-mono text-gray-500" x-text="'+' + (project.tech.length - 3) + ' more'"></span>
+                                </div>
+
+                                <!-- Links -->
+                                <div class="flex gap-3 pt-4 border-t-2 border-gray-100">
+                                    <a :href="project.github" @click.stop target="_blank" class="flex-1 py-2 bg-gray-900 text-white text-center font-mono text-xs font-bold hover:bg-tomato transition-colors flex items-center justify-center gap-1">
+                                        <i data-lucide="github" class="w-4 h-4"></i> Code
+                                    </a>
+                                    <a x-show="project.live" :href="project.live" @click.stop target="_blank" class="flex-1 py-2 bg-white border-2 border-gray-900 text-gray-900 text-center font-mono text-xs font-bold hover:bg-mint transition-colors flex items-center justify-center gap-1">
+                                        <i data-lucide="external-link" class="w-4 h-4"></i> Live
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div x-show="showModal" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 z-[100] overflow-y-auto"
+         @keydown.escape.window="showModal = false">
+        
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-gray-900/90 backdrop-blur-sm" @click="showModal = false"></div>
+
+        <!-- Modal Content -->
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div x-show="showModal" 
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 transform scale-90"
+                 x-transition:enter-end="opacity-100 transform scale-100"
+                 class="relative bg-white w-full max-w-4xl border-4 border-gray-900 shadow-[12px_12px_0px_0px_#FF6347] modal-enter">
+                
+                <!-- Close Button -->
+                <button @click="showModal = false" class="absolute -top-4 -right-4 w-12 h-12 bg-gray-900 text-white border-4 border-white hover:bg-tomato transition-colors flex items-center justify-center z-10">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+
+                <template x-if="selectedProject">
+                    <div>
+                        <!-- Header -->
+                        <div class="bg-gray-100 border-b-4 border-gray-900 p-6 md:p-8">
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-gray-900 text-white font-mono text-xs font-bold" x-text="selectedProject.year"></span>
+                                <span class="px-3 py-1 font-mono text-xs font-bold border-2 border-gray-900 uppercase"
+                                      :class="selectedProject.category === 'backend' ? 'bg-tomato text-white' : selectedProject.category === 'ai-ml' ? 'bg-mint text-gray-900' : 'bg-white text-gray-900'"
+                                      x-text="selectedProject.category === 'ai-ml' ? 'AI/ML' : selectedProject.category">
+                                </span>
+                                <span x-show="selectedProject.featured" class="px-3 py-1 bg-tomato text-white font-mono text-xs font-bold animate-pulse">★ FEATURED</span>
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-bold font-mono mb-2" x-text="selectedProject.title"></h2>
+                            <p class="text-gray-600 text-lg" x-text="selectedProject.description"></p>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="p-6 md:p-8 grid md:grid-cols-3 gap-8">
+                            <!-- Main Content -->
+                            <div class="md:col-span-2 space-y-6">
+                                <div class="aspect-video bg-gray-100 border-4 border-gray-900 flex items-center justify-center relative overflow-hidden">
+                                    <div class="absolute inset-0" :class="'bg-' + selectedProject.color + '/10'"></div>
+                                    <i :data-lucide="selectedProject.image" class="w-32 h-32 text-gray-900"></i>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-xl font-bold mb-3 font-mono flex items-center gap-2">
+                                        <span class="w-2 h-2 bg-tomato rounded-full"></span>
+                                        Project Details
+                                    </h3>
+                                    <p class="text-gray-700 leading-relaxed" x-text="selectedProject.longDescription"></p>
+                                </div>
+
+                                <!-- Features List (Mock) -->
+                                <div class="bg-gray-50 border-2 border-gray-200 p-4">
+                                    <h4 class="font-bold mb-2 font-mono text-sm text-gray-500">KEY FEATURES</h4>
+                                    <ul class="space-y-2">
+                                        <li class="flex items-start gap-2 text-sm">
+                                            <i data-lucide="check" class="w-4 h-4 text-mint-dark mt-0.5 flex-shrink-0"></i>
+                                            <span>Production-ready implementation with comprehensive error handling</span>
+                                        </li>
+                                        <li class="flex items-start gap-2 text-sm">
+                                            <i data-lucide="check" class="w-4 h-4 text-mint-dark mt-0.5 flex-shrink-0"></i>
+                                            <span>Scalable architecture supporting high concurrent loads</span>
+                                        </li>
+                                        <li class="flex items-start gap-2 text-sm">
+                                            <i data-lucide="check" class="w-4 h-4 text-mint-dark mt-0.5 flex-shrink-0"></i>
+                                            <span>Complete documentation and unit test coverage</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Sidebar -->
+                            <div class="space-y-6">
+                                <!-- Tech Stack -->
+                                <div class="bg-gray-900 text-white p-6 border-4 border-gray-900">
+                                    <h3 class="font-mono text-mint text-sm mb-4">// TECH_STACK</h3>
+                                    <div class="flex flex-wrap gap-2">
+                                        <template x-for="tech in selectedProject.tech">
+                                            <span class="px-3 py-1 bg-gray-800 border border-gray-700 font-mono text-xs" x-text="tech"></span>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                <!-- Links -->
+                                <div class="space-y-3">
+                                    <a :href="selectedProject.github" target="_blank" class="w-full py-3 bg-gray-900 text-white font-mono font-bold border-4 border-gray-900 hover:bg-tomato transition-colors flex items-center justify-center gap-2 retro-btn">
+                                        <i data-lucide="github" class="w-5 h-5"></i>
+                                        View Source Code
+                                    </a>
+                                    <a x-show="selectedProject.live" :href="selectedProject.live" target="_blank" class="w-full py-3 bg-white text-gray-900 font-mono font-bold border-4 border-gray-900 hover:bg-mint transition-colors flex items-center justify-center gap-2 retro-btn">
+                                        <i data-lucide="external-link" class="w-5 h-5"></i>
+                                        Live Demo
+                                    </a>
+                                    <div x-show="!selectedProject.live" class="w-full py-3 bg-gray-100 text-gray-400 font-mono font-bold border-4 border-gray-300 flex items-center justify-center gap-2 cursor-not-allowed">
+                                        <i data-lucide="lock" class="w-5 h-5"></i>
+                                        Private / No Demo
+                                    </div>
+                                </div>
+
+                                <!-- Stats -->
+                                <div class="border-4 border-gray-900 p-4 bg-white">
+                                    <div class="grid grid-cols-2 gap-4 text-center">
+                                        <div>
+                                            <div class="text-2xl font-bold text-tomato font-mono" x-text="selectedProject.tech.length"></div>
+                                            <div class="text-xs text-gray-500 font-mono">Technologies</div>
+                                        </div>
+                                        <div>
+                                            <div class="text-2xl font-bold text-mint-dark font-mono" x-text="selectedProject.year"></div>
+                                            <div class="text-xs text-gray-500 font-mono">Year</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="bg-gray-100 border-t-4 border-gray-900 p-4 flex justify-between items-center">
+                            <button @click="showModal = false" class="px-6 py-2 font-mono font-bold text-gray-600 hover:text-gray-900 flex items-center gap-2">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                Back to Archive
+                            </button>
+                            <div class="flex gap-2">
+                                <button class="p-2 hover:bg-gray-200 transition-colors" title="Previous Project" @click="const idx = filteredProjects.findIndex(p => p.id === selectedProject.id); if(idx > 0) selectedProject = filteredProjects[idx - 1]">
+                                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                </button>
+                                <button class="p-2 hover:bg-gray-200 transition-colors" title="Next Project" @click="const idx = filteredProjects.findIndex(p => p.id === selectedProject.id); if(idx < filteredProjects.length - 1) selectedProject = filteredProjects[idx + 1]">
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6 bg-gray-900 text-white border-t-4 border-tomato">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Have a project in mind?</h2>
+            <p class="text-gray-400 text-lg mb-8">I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="./index.html#contact" class="px-8 py-4 bg-white text-gray-900 font-mono font-bold text-lg retro-btn hover:bg-tomato hover:text-white border-4 border-white">
+                    Start a Conversation
+                </a>
+                <a href="https://github.com/Md-Nayem-Hossain-20" target="_blank" class="px-8 py-4 bg-gray-800 text-white font-mono font-bold text-lg retro-btn hover:bg-mint hover:text-gray-900 border-4 border-gray-700">
+                    <i data-lucide="github" class="w-5 h-5 inline mr-2"></i>
+                    GitHub Profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 bg-gray-950 border-t-4 border-gray-800 text-center">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <a href="./index.html" class="text-gray-500 hover:text-white font-mono text-sm flex items-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Back to Portfolio
+            </a>
+            <p class="text-gray-600 font-mono text-xs">
+                © 2026 Md Nayem Hossain ♥. All rights reserved. <span class="text-tomato">Built with retro vibes.</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
